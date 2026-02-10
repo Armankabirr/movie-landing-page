@@ -29,7 +29,7 @@ header h1 {
 .search-box img {
     width: 25px;
     background-color: lightgray;
-    padding: 2.5px 10px;
+    padding: 3px 10px;
     margin-right: -1;
     border-top-left-radius: 10px;
     border-bottom-left-radius: 10px;
@@ -218,4 +218,36 @@ nav a:hover {
     bottom: 10px;
     left: 40px;
     right: 10px;
+}
+
+
+.arrows {
+    position: absolute;
+    top: 80%;
+    right: 42%;
+    z-index: 100;
+    width: 300px;
+    max-width: 30%;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.arrows button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.37);
+    backdrop-filter: blur(10px);
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.685);
+    transition: 0.4s;
+}
+.arrows button:hover {
+    background-color: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.685);
 }
