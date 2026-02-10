@@ -356,3 +356,37 @@ nav a:hover {
             width: 0%;
         }
 }
+
+@media screen and (max-width: 700px){
+    .carousel .list .item .contant {
+        padding: 0;
+    }
+    .carousel .list .item .contant h1{
+        font-size: 50px;
+    }
+    .details p{
+        font-size: 17px;
+    }
+    .contant h4{
+        margin: 10px 0;
+    }
+    nav{
+        display: none;
+    }
+    .vid-box {
+        margin-top: 15px;
+    }
+    header {
+        padding: 0 10px;
+    }
+    .contant {
+        top: 10%;
+    }
+    .thumbnails {
+        top: 70%;
+    }
+    .arrows {
+        left: 15%; 
+    }
+
+}
