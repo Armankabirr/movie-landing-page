@@ -182,3 +182,40 @@ nav a:hover {
     height: 140px;
     object-fit: cover;
 }
+
+.thumbnails {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    width: max-content;
+    z-index: 100;
+    display: flex;
+    gap: 20px;
+    background-color: rgba(211, 211, 211, 0.151);
+    backdrop-filter: blur(10px);
+    border-top-left-radius: 50px;
+    border-bottom-left-radius: 50px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.685);
+}
+
+.thumbnails .item {
+    width: 150px;
+    height: 220px;
+    flex-shrink: 0;
+    position: relative;
+}
+
+.thumbnails .item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50px;
+    mix-blend-mode: lighten;
+}
+
+.thumbnails .item .thum-contant {
+    position: absolute;
+    bottom: 10px;
+    left: 40px;
+    right: 10px;
+}
