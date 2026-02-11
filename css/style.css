@@ -21,6 +21,41 @@ header h1 {
     font-size: 40px;
 }
 
+.hamburger {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: none;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.hamburger-icon {
+    width: 26px;
+    height: 26px;
+    stroke: white;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    fill: none;
+    transition: transform 0.3s ease;
+}
+
+.hamburger:hover {
+    background-color: rgba(255, 255, 255, 0.35);
+    transform: translateY(-1px);
+}
+
+body.menu-open .hamburger-icon {
+    transform: rotate(90deg);
+}
+
 .search-box {
     display: flex;
     align-items: center;
@@ -238,6 +273,94 @@ nav a:hover {
     align-items: center;
 }
 
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+    z-index: 150;
+}
+
+body.menu-open .menu-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 280px;
+    max-width: 80vw;
+    background-color: rgba(15, 15, 15, 0.95);
+    backdrop-filter: blur(12px);
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+    z-index: 200;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 20px;
+}
+
+body.menu-open .mobile-menu {
+    transform: translateX(0);
+}
+
+.mobile-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mobile-menu-header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.close-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255, 255, 255, 0.12);
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.close-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: translateY(-1px);
+}
+
+.mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.mobile-nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.mobile-nav a:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateX(4px);
+}
+
 .arrows button {
     width: 50px;
     height: 50px;
@@ -384,14 +507,25 @@ nav a:hover {
 }
 
 @media screen and (max-width: 700px){
+    header {
+        padding: 0 12px;
+        gap: 12px;
+    }
     .carousel .list .item .contant {
         padding: 0;
     }
     .carousel .list .item .contant h1{
-        font-size: 50px;
+        font-size: 34px;
     }
     .details p{
-        font-size: 17px;
+        font-size: 14px;
+    }
+    .contant h4{
+        font-size: 16px;
+        line-height: 1.4;
+    }
+    header h1 {
+        font-size: 28px;
     }
     .contant h4{
         margin: 10px 0;
@@ -399,20 +533,40 @@ nav a:hover {
     nav{
         display: none;
     }
+    .hamburger {
+        display: inline-flex;
+        order: 3;
+    }
+    header h1 {
+        order: 0;
+    }
+    nav {
+        order: 1;
+    }
+    .search-box {
+        flex: 1;
+        min-width: 0;
+        justify-content: flex-end;
+        order: 2;
+    }
+    .search-box input {
+        width: 100%;
+        max-width: 160px;
+        padding: 7.5px 14px;
+    }
     .vid-box {
         margin-top: 15px;
-    }
-    header {
-        padding: 0 10px;
     }
     .contant {
         top: 10%;
     }
     .thumbnails {
         top: 70%;
+        gap: 12px;
     }
     .arrows {
-        left: 15%; 
+        left: 10%;
+        top: 85%;
     }
 
 }

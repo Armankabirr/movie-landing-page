@@ -18,11 +18,31 @@
             <a href="#">Series</a>
         </nav>
 
+        <button class="hamburger" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+            <svg class="hamburger-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+
         <div class="search-box">
             <img src="images/search.png" alt="search">
             <input type="text" placeholder="Search...">
         </div>
     </header>
+
+    <div class="menu-overlay" id="menuOverlay"></div>
+    <aside class="mobile-menu" id="mobileMenu" aria-hidden="true">
+        <div class="mobile-menu-header">
+            <h2>Menu</h2>
+            <button class="close-btn" id="menuClose" aria-label="Close menu">&times;</button>
+        </div>
+        <nav class="mobile-nav">
+            <a href="#">Home</a>
+            <a href="#">Movie</a>
+            <a href="#">Anime</a>
+            <a href="#">Series</a>
+        </nav>
+    </aside>
 
 
     <div class="carousel">
